@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -103,11 +103,13 @@ export function MainNav({ items, children }: MainNavProps) {
         )}
         <span className="font-bold">Menu</span>
       </motion.button>
-      {showMobileMenu && items && (
-        <MobileNav id="mobile-nav" items={items} onClose={closeMobileMenu}>
-          {children}
-        </MobileNav>
-      )}
+      <AnimatePresence>
+        {showMobileMenu && items && (
+          <MobileNav id="mobile-nav" items={items} onClose={closeMobileMenu}>
+            {children}
+          </MobileNav>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
