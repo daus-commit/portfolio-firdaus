@@ -97,7 +97,7 @@ export function MobileNav({ id, items, children, onClose }: MobileNavProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-14 bg-background/85 backdrop-blur-md md:hidden"
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-14 bg-background/85 backdrop-blur-md"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="relative h-[300px] w-[300px]">

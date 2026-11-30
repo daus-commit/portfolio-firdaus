@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -14,6 +14,9 @@ interface MainNavProps {
   items?: any[];
   children?: React.ReactNode;
 }
+
+// 8 droplet directions for the bubble burst
+const DROPLETS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
 
 // Animation variants for the navigation items
 const navItemVariants = {
@@ -35,14 +38,45 @@ export function MainNav({ items, children }: MainNavProps) {
   const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
   const pathname = usePathname();
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+  // Whichever burger opened the menu (header or floating bubble) gets focus back.
+  const openerRef = React.useRef<HTMLButtonElement | null>(null);
+  const [scrolled, setScrolled] = React.useState(false);
+  const reduceMotion = useReducedMotion();
+  const [popping, setPopping] = React.useState(false);
+  const [popKey, setPopKey] = React.useState(0);
 
   React.useEffect(() => {
     setShowMobileMenu(false);
   }, [pathname]);
 
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const openMobileMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
+    openerRef.current = e.currentTarget;
+    setShowMobileMenu((open) => !open);
+  };
+
+  const popBubble = (e: React.MouseEvent<HTMLButtonElement>) => {
+    openerRef.current = e.currentTarget;
+    if (reduceMotion) return setShowMobileMenu(true);
+    setPopping(true);
+    setPopKey((k) => k + 1);
+    // Let the burst play before the overlay covers it.
+    setTimeout(() => {
+      setPopping(false);
+      setShowMobileMenu(true);
+    }, 200);
+  };
+
   const closeMobileMenu = React.useCallback(() => {
     setShowMobileMenu(false);
-    menuButtonRef.current?.focus();
+    // preventScroll: the header burger may be scrolled out of view.
+    (openerRef.current ?? menuButtonRef.current)?.focus({ preventScroll: true });
   }, []);
 
   return (
@@ -90,7 +124,7 @@ export function MainNav({ items, children }: MainNavProps) {
         ref={menuButtonRef}
         type="button"
         className="flex items-center space-x-2 md:hidden"
-        onClick={() => setShowMobileMenu(!showMobileMenu)}
+        onClick={openMobileMenu}
         aria-expanded={showMobileMenu}
         aria-controls="mobile-nav"
         whileHover={{ scale: 1.05 }}
@@ -103,6 +137,67 @@ export function MainNav({ items, children }: MainNavProps) {
         )}
         <span className="font-bold">Menu</span>
       </motion.button>
+      {/* Floating bubble burger once the header has scrolled away */}
+      <AnimatePresence>
+        {scrolled && (
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ type: "spring", stiffness: 380, damping: 18 }}
+            className="fixed left-4 top-4 z-50 h-12 w-12"
+          >
+            <motion.button
+              type="button"
+              onClick={popBubble}
+              aria-label="Open menu"
+              aria-expanded={showMobileMenu}
+              aria-controls="mobile-nav"
+              // Popped while the menu is open; springs back when it closes.
+              animate={
+                popping || showMobileMenu
+                  ? { scale: 1.5, opacity: 0, transition: { duration: 0.2, ease: "easeOut" } }
+                  : { scale: 1, opacity: 1, transition: { type: "spring", stiffness: 380, damping: 18 } }
+              }
+              className="block h-12 w-12 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {/* inner span floats so it doesn't fight the button's pop transform */}
+              <motion.span
+                animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.9 }}
+                className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary/15 text-foreground shadow-[0_6px_20px_hsl(var(--primary)/0.25),inset_0_-4px_10px_hsl(var(--primary)/0.2)] backdrop-blur-md"
+              >
+                {/* bubble sheen */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-2 top-1.5 h-3 w-5 -rotate-12 rounded-full bg-white/50 blur-[1px]"
+                />
+                <Icons.menu aria-hidden="true" className="h-5 w-5" />
+              </motion.span>
+            </motion.button>
+
+            {/* burst droplets, replayed on each pop via key */}
+            {popKey > 0 &&
+              DROPLETS.map((angle) => (
+                <motion.span
+                  key={`${popKey}-${angle}`}
+                  aria-hidden
+                  initial={{ x: 0, y: 0, scale: 1, opacity: 0.9 }}
+                  animate={{
+                    x: Math.cos(angle) * 34,
+                    y: Math.sin(angle) * 34,
+                    scale: 0.3,
+                    opacity: 0,
+                  }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  className="pointer-events-none absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full border border-primary/60 bg-primary/30"
+                />
+              ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {showMobileMenu && items && (
           <MobileNav id="mobile-nav" items={items} onClose={closeMobileMenu}>
