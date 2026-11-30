@@ -56,6 +56,7 @@ export function MainNav({ items, children }: MainNavProps) {
   const [popKey, setPopKey] = React.useState(0);
   const [annoyed, setAnnoyed] = React.useState(false);
   const [grumble, setGrumble] = React.useState(-1);
+  const longPressed = React.useRef(false);
   const annoyTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   React.useEffect(() => {
@@ -79,14 +80,30 @@ export function MainNav({ items, children }: MainNavProps) {
     setAnnoyed(false);
   };
 
-  // Mouse only: touch has no real hover.
-  const startAnnoyTimer = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
+  const startAnnoyTimer = (isPress: boolean) => {
     clearTimeout(annoyTimer.current);
     annoyTimer.current = setTimeout(() => {
+      longPressed.current = isPress;
       setGrumble((g) => (g + 1) % GRUMBLES.length);
       setAnnoyed(true);
     }, ANNOY_DELAY_MS);
+  };
+
+  // Mouse: annoyed by a long hover. Touch/pen have no hover, so a long press does it.
+  const onBubbleEnter = (e: React.PointerEvent) =>
+    e.pointerType === "mouse" && startAnnoyTimer(false);
+  const onBubbleLeave = (e: React.PointerEvent) =>
+    e.pointerType === "mouse" && calmDown();
+  const onBubbleDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    longPressed.current = false;
+    startAnnoyTimer(true);
+  };
+  const onBubbleUp = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(annoyTimer.current);
+    // Leave the message up long enough to read after the finger lifts.
+    if (longPressed.current) annoyTimer.current = setTimeout(() => setAnnoyed(false), 1500);
   };
 
   React.useEffect(() => () => clearTimeout(annoyTimer.current), []);
@@ -99,6 +116,11 @@ export function MainNav({ items, children }: MainNavProps) {
   }, [scrolled]);
 
   const popBubble = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // A long press only grumbles; it must not also burst the bubble.
+    if (longPressed.current) {
+      longPressed.current = false;
+      return;
+    }
     calmDown();
     openerRef.current = e.currentTarget;
     if (reduceMotion) return setShowMobileMenu(true);
@@ -188,8 +210,12 @@ export function MainNav({ items, children }: MainNavProps) {
             <motion.button
               type="button"
               onClick={popBubble}
-              onPointerEnter={startAnnoyTimer}
-              onPointerLeave={calmDown}
+              onPointerEnter={onBubbleEnter}
+              onPointerLeave={onBubbleLeave}
+              onPointerDown={onBubbleDown}
+              onPointerUp={onBubbleUp}
+              onPointerCancel={onBubbleUp}
+              onContextMenu={(e) => e.preventDefault()}
               aria-label="Open menu"
               aria-expanded={showMobileMenu}
               aria-controls="mobile-nav"
@@ -210,7 +236,7 @@ export function MainNav({ items, children }: MainNavProps) {
                       }
                     : { scale: 1, opacity: 1, x: 0, transition: { type: "spring", stiffness: 380, damping: 18 } }
               }
-              className="block h-12 w-12 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="block h-12 w-12 select-none rounded-full [-webkit-touch-callout:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {/* inner span floats so it doesn't fight the button's pop transform */}
               <motion.span
