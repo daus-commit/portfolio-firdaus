@@ -108,39 +108,45 @@ export const Projects: ProjectInterface[] = [
   },
 
 //Third Project
-  {
+    {
     id: "3",
     companyName: "Landing Website Barokah Bersatu Enterprise",
     type: "Professional",
-    category: ["Web Dev", "Frontend", "AI Integration"],
-    shortDescription: "A professional, fully responsive landing website built with Next.js, featuring an AI text helper via OpenRouter and contact forms via EmailJS.",
+    category: ["Web Dev", "Frontend", "3D/WebGL", "AI Integration"],
+    shortDescription: "A bilingual (BM/EN) corporate landing website built with Next.js and Three.js, featuring an interactive 3D exploded-view building hero, an AI text helper via OpenRouter and contact forms via EmailJS.",
     websiteLink: "https://barokah-bersatu-enterprise.vercel.app",
     techStack: [
       "Next.js",
+      "TypeScript",
+      "Three.js",
+      "Tailwind CSS",
       "OpenRouter.ai API",
       "EmailJS",
-      "Tailwind CSS",
     ],
     startDate: new Date("2026-05-27"),
-    endDate: new Date("2026-05-30"),
+    endDate: new Date("2026-11-30"),
     companyLogoImg: "/projects/portfolio/barokah.png",
     pagesInfoArr: [
       {
         title: "Corporate Landing Page",
-        description: "A modern corporate homepage optimized with smooth section navigation, responsive service showcases, and automated client inquiries.",
+        description: "A blueprint-style homepage with an interactive 3D exploded view of a building, a radial mobile menu, a scroll progress timeline and automated client inquiries.",
         imgArr: [],
       },
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed and deployed the official professional landing website for Barokah Bersatu Enterprise using Next.js to provide a fast, high-performance web presence.",
-        "The web application features an interactive user interface integrated with EmailJS for reliable client communication, alongside OpenRouter.ai to handle real-time automated text generation features directly from the frontend forms."
+        "I developed and deployed the official landing website for Barokah Bersatu Enterprise, a civil works and renovation contractor in Shah Alam, using Next.js with full Bahasa Melayu and English support.",
+        "The homepage is designed like a construction drawing sheet. Its centrepiece is a Three.js scene that separates a building into five labelled layers (foundation and piles, ground slab, frame, walls, roof) to show how the company builds from the ground up. The site also uses EmailJS for client messages and OpenRouter.ai for AI text help inside the contact form."
       ],
       bullets: [
-        "Architected a responsive corporate website using Next.js, ensuring excellent loading speeds and seamless layout consistency across all devices.",
-        "Integrated the OpenRouter.ai API to provide intelligent text helper capabilities directly on user input layouts.",
-        "Configured EmailJS backend integration to handle instant form notifications and client messaging routes without requiring a dedicated mail server.",
-        "Styled custom design layouts using utility-first principles to maximize user engagement and achieve modern conversion goals.",
+        "Built an interactive 3D hero with Three.js: an exploded building model that spreads apart on load, sways with the pointer, and highlights a layer when its label is hovered. Leader lines follow the model, and the scene respects reduced-motion settings and pauses when off screen.",
+        "Lazy-loaded Three.js into its own chunk so the 3D scene does not add to the initial page load.",
+        "Designed a radial navigation menu for mobile: the burger opens a ring of icon buttons around a central close button, with keyboard and Escape support.",
+        "Added a scroll progress timeline that shows the current section while the user scrolls.",
+        "Built bilingual routing (/ms, /en) with shared dictionaries so both languages stay in sync.",
+        "Integrated the OpenRouter.ai API to provide AI text help in the contact form.",
+        "Configured EmailJS to send form notifications and client messages without a dedicated mail server.",
+        "Fixed hydration mismatches between the server-rendered HTML and lazily loaded client sections.",
       ],
     },
   },

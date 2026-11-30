@@ -121,7 +121,8 @@ export type ValidSkills =
   | "Vercel"
   | "Technical SEO"
   | "Core Web Vitals"
-  | "Google Search Console";
+  | "Google Search Console"
+  | "TypeScript";
 
 export type ValidCategory =
   | "Full Stack"
@@ -137,9 +138,8 @@ export type ValidCategory =
   | "Design"
   | "Graphic Design"
   | "VR Game Dev"
-  | "Rendering";
-  
-  
+  | "Rendering"
+  | "3D/WebGL";
 
 export type ValidExpType = "Personal" | "Professional";
 
