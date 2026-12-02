@@ -107,7 +107,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    // data-scroll-behavior: Next turns smooth off during route changes so new pages start at the top instantly.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className="scroll-smooth motion-reduce:scroll-auto"
+    >
       <head>
         {/* Without JS, framer-motion never reveals content rendered at opacity 0. */}
         <noscript>
