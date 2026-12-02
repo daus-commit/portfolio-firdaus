@@ -43,7 +43,8 @@ export const AnimatedSection = ({
           ease: "easeOut" as const,
         },
       }}
-      viewport={{ once: true, margin: "-100px" }}
+      // Trigger as soon as the top edge is 40px into view; a -100px all-round margin left cards near the bottom hidden until scrolled.
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
     >
       {children}
     </motion.div>

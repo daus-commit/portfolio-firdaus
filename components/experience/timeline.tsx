@@ -45,7 +45,8 @@ const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
       {sortedExperiences.map((experience, index) => (
         <AnimatedSection
           key={experience.id}
-          delay={0.1 * (index + 1)}
+          // Short, capped stagger so later cards don't wait behind earlier ones.
+          delay={Math.min(index, 3) * 0.05}
           direction="up"
         >
           <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
