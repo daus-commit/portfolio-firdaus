@@ -46,7 +46,7 @@ export default function IndexPage() {
     name: siteConfig.authorName,
     url: siteConfig.url,
     image: siteConfig.ogImage,
-    jobTitle: "Junior Full-Stack Developer",
+    jobTitle: "Junior Programmer | Full-Stack Developer",
     sameAs: [siteConfig.links.github],
   };
 
@@ -116,11 +116,11 @@ export default function IndexPage() {
             delay={0.4}
             className="font-heading text-base sm:text-xl md:text-xl lg:text-2xl"
           >
-            Junior Full-Stack Developer 
+            Junior Programmer<span className="mx-2 sm:mx-3">|</span>FullStack Developer
           </AnimatedText>
           <div className="mt-4 max-w-[42rem] text-center">
             <p className="leading-normal text-muted-foreground text-sm sm:text-base">
-              Fullstack Developer focused on scalable web applications, backend architecture, and modern development workflows.
+              Full-Stack Developer focused on scalable web applications, backend architecture, and modern development workflows.
             </p>
           </div>
 
