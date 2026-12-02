@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://portfolio-firdaus-umber.vercel.app/sitemap.xml 
+Sitemap: https://portfolio-firdaus-hakimi.vercel.app/sitemap.xml 
