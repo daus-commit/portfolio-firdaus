@@ -49,10 +49,10 @@ portfolio-firdaus/
 
 ```bash
 # Clone the repository
-git clone https://github.com/daus-commit/minimal-next-portfolio.git
+git clone https://github.com/daus-commit/portfolio-firdaus.git
 
 # Navigate into the project
-cd minimal-next-portfolio
+cd portfolio-firdaus
 
 # Install dependencies
 npm install

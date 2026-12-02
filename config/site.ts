@@ -5,6 +5,7 @@ export const siteConfig = {
   description:
     "Firdaus Hakimi - Junior Full-Stack Developer with Fullstack Experience",
   url: "https://portfolio-firdaus-umber.vercel.app",
+  ogImage: "https://portfolio-firdaus-umber.vercel.app/myself.jpeg",
   links: {
     github: "https://github.com/daus-commit",
     templateRepo: "https://github.com/daus-commit",
