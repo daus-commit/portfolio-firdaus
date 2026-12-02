@@ -55,7 +55,7 @@ export const experiences: ExperienceInterface[] = [
     {
     id: "2",
     position: "Freelance, Full-Stack Developer",
-    company: "Barokah Bersatu Enterprise (Client Project)",
+    company: "Barokah Bersatu Enterprise",
     location: "Shah Alam, Selangor, Malaysia",
     startDate: new Date("2026-05-01"),
     endDate: "Present",
