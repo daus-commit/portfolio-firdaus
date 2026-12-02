@@ -25,9 +25,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <h5 className="text-2xl font-bold tracking-tight text-foreground">
           {project.companyName}
         </h5>
-        <p className="line-clamp-3 font-normal text-muted-foreground flex-grow">
-          {project.shortDescription}
-        </p>
+        {/* Grow on the wrapper, not the <p>: a stretched line-clamp box leaks lines past the ellipsis */}
+        <div className="flex-grow">
+          <p className="line-clamp-3 font-normal text-muted-foreground">
+            {project.descriptionDetails.paragraphs[0] ?? project.shortDescription}
+          </p>
+        </div>
         <div className="flex gap-2 flex-wrap">
           <ChipContainer textArr={project.category} />
         </div>

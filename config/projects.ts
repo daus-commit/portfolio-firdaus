@@ -54,7 +54,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed an immersive virtual reality educational simulation as my Final Year Project (FYP), tailored specifically to fulfill a client's training requirements for the Islamic Korban ritual.",
+        "Developed an immersive virtual reality educational simulation as my Final Year Project (FYP), tailored specifically to fulfill a client's training requirements for the Islamic Korban ritual.",
         "The project focused on executing the client's instructional goals by designing optimized 3D scenes in Blender and building interactive educational mechanisms inside Unity for direct deployment on the Meta Quest 3."
       ],
       bullets: [
@@ -95,7 +95,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed and deployed the official landing website for Beambox Malaysia using the Joomla CMS framework to deliver an impactful, easily maintainable digital web presence.",
+        "Developed and deployed the official landing website for Beambox Malaysia using the Joomla CMS framework to deliver an impactful, easily maintainable digital web presence.",
         "The project focused on translating brand requirements into a clean, intuitive layout by customizing core Joomla modules, streamlining frontend extension rendering, and establishing a robust backend structure for straightforward content updates.",
       ],
       bullets: [
@@ -135,7 +135,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed and deployed the official landing website for Barokah Bersatu Enterprise, a civil works and renovation contractor in Shah Alam, using Next.js with full Bahasa Melayu and English support.",
+        "Developed and deployed the official landing website for Barokah Bersatu Enterprise, a civil works and renovation contractor in Shah Alam, using Next.js with full Bahasa Melayu and English support.",
         "The homepage is designed like a construction drawing sheet. Its centrepiece is a Three.js scene that separates a building into five labelled layers (foundation and piles, ground slab, frame, walls, roof) to show how the company builds from the ground up. The site also uses EmailJS for client messages and OpenRouter.ai for AI text help inside the contact form."
       ],
       bullets: [
@@ -181,7 +181,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed an open-source Laravel 12 administrative template designed to give developers a secure, feature-rich starting point for modern web applications.",
+        "Developed an open-source Laravel 12 administrative template designed to give developers a secure, feature-rich starting point for modern web applications.",
         "The dashboard integrates powerful backend ecosystem tools like Filament and Spatie for seamless entity and permission management, alongside a native AI integration utilizing OpenRouter.ai to handle contextual LLM processing directly from the backend.",
       ],
       bullets: [
@@ -223,7 +223,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I engineered an open-source administrative template utilizing the Yii2 Advanced framework to provide a highly secure and divided tier-based application layout (frontend, backend, common).",
+        "Engineered an open-source administrative template utilizing the Yii2 Advanced framework to provide a highly secure and divided tier-based application layout (frontend, backend, common).",
         "The project focuses on enterprise scalability, integrating AdminLTE for a professional presentation layer alongside mdmsoft/yii2-admin to manage complex authentication patterns visually directly from the backend dashboard.",
       ],
       bullets: [
@@ -260,7 +260,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I designed a professional, large-format event banner for a formal occasion at SRAI D’MYS Seksyen 7, balancing aesthetics with clear informational hierarchy.",
+        "Designed a professional, large-format event banner for a formal occasion at SRAI D’MYS Seksyen 7, balancing aesthetics with clear informational hierarchy.",
         "The project involved picking appropriate color schemes, establishing clean typography layouts, and prepping final high-resolution assets ready for flawless commercial printing."
       ],
       bullets: [
@@ -299,7 +299,7 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "I developed a frontend-focused Laravel 12 final report web application designed for Malaysian higher education (IPTA/IPTS) students.",
+        "Developed a frontend-focused Laravel 12 final report web application designed for Malaysian higher education (IPTA/IPTS) students.",
         "To improve user experience, I integrated a partial AI generation feature directly inside the contact form. When a student fills in the subject field and clicks 'Generate by AI', the application sends an API request to the OpenRouter.ai gateway and automatically populates the message body with a context-aware text draft."
       ],
       bullets: [

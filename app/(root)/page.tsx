@@ -259,6 +259,7 @@ export default function IndexPage() {
               key={experience.id}
               delay={0.1 * (index + 1)}
               direction="up"
+              className="h-full"
             >
               <ExperienceCard experience={experience} />
             </AnimatedSection>
