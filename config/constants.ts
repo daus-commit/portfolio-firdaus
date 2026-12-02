@@ -122,7 +122,9 @@ export type ValidSkills =
   | "Technical SEO"
   | "Core Web Vitals"
   | "Google Search Console"
-  | "TypeScript";
+  | "TypeScript"
+  | "Three.js / WebGL"
+  | "Internationalization (i18n)";
 
 export type ValidCategory =
   | "Full Stack"
