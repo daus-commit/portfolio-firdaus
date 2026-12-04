@@ -6,7 +6,7 @@ import { Inter as FontSans, Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 
-import { Analytics } from "@/components/common/analytics";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig } from "@/config/site";
