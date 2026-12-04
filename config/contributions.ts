@@ -30,6 +30,12 @@ export const contributionsUnsorted: contributionsInterface[] = [
     repoOwner: "farezhelmi",
     link: "https://github.com/farezhelmi/laravel-vue-template.git",
   },
+  {
+    repo: "reload-fire-block",
+    contibutionDescription: "Contributed to a browser-based fire and block arcade game built with TypeScript.",
+    repoOwner: "Irwan-Shah",
+    link: "https://github.com/Irwan-Shah/reload-fire-block.git",
+  },
 ];
 
 export const featuredContributions: contributionsInterface[] =
